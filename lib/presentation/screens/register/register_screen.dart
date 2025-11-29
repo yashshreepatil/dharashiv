@@ -1,217 +1,188 @@
+// lib/presentation/screens/register/register_screen.dart
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../data/services/auth_provider.dart';
 
-class RegisterScreen extends StatefulWidget {
-  const RegisterScreen({super.key});
-
+class RegisterPage extends StatefulWidget {
+  const RegisterPage({super.key});
   @override
-  State<RegisterScreen> createState() => _RegisterScreenState();
+  State<RegisterPage> createState() => _RegisterPageState();
 }
 
-class _RegisterScreenState extends State<RegisterScreen> {
-  final _formKey = GlobalKey<FormState>();
-
-  final nameController = TextEditingController();
-  final phoneController = TextEditingController();
-  final passwordController = TextEditingController();
-  final secretQuestionController = TextEditingController();
-  final secretAnswerController = TextEditingController();
-
-  final Color primaryColor = const Color(0xFF3F51B5);
-
-  void registerUser() {
-    if (_formKey.currentState!.validate()) {
-      final data = {
-        "name": nameController.text,
-        "phone": phoneController.text,
-        "password": passwordController.text,
-        "secretQuestion": secretQuestionController.text,
-        "secretAnswer": secretAnswerController.text,
-      };
-
-      print("Register Data: $data");
-    }
-  }
-
-  InputDecoration buildInputDecoration(
-      IconData icon, String labelText, String hint) {
-    return InputDecoration(
-      prefixIcon: Icon(icon, color: primaryColor.withOpacity(0.8)),
-      labelText: labelText,
-      hintText: hint,
-      filled: true,
-      fillColor: Colors.grey.shade50,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-    );
-  }
+class _RegisterPageState extends State<RegisterPage> {
+  final nameCtrl = TextEditingController();
+  final phoneCtrl = TextEditingController();
+  final passCtrl = TextEditingController();
+  final secretQCtrl = TextEditingController();
+  final secretAnsCtrl = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    final auth = Provider.of<AuthProvider>(context);
+    final screenH = MediaQuery.of(context).size.height;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              children: [
-                const SizedBox(height: 30),
-
-                Icon(Icons.person_add_alt_1,
-                    size: 80, color: primaryColor.withOpacity(0.8)),
-                const SizedBox(height: 20),
-
-                const Text(
-                  "Create Account",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                  ),
+      backgroundColor: Colors.orange,
+      body: SafeArea(
+        child: Column(
+          children: [
+            SizedBox(
+              height: screenH * 0.40,
+              width: double.infinity,
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(colors: [Color(0xFFF28A18), Color(0xFFD36E07)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+                  borderRadius: BorderRadius.only(bottomLeft: Radius.circular(28), bottomRight: Radius.circular(28)),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  "Fill the details below",
-                  style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
-                ),
-                const SizedBox(height: 30),
-
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 32),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black12.withOpacity(0.06),
-                        blurRadius: 12,
-                        spreadRadius: 3,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        // Name
-                        TextFormField(
-                          controller: nameController,
-                          decoration: buildInputDecoration(
-                            Icons.person,
-                            "Full Name",
-                            "E.g. Amit Patil",
-                          ),
-                          validator: (v) =>
-                              v!.isEmpty ? "Name cannot be empty" : null,
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Phone
-                        TextFormField(
-                          controller: phoneController,
-                          keyboardType: TextInputType.phone,
-                          decoration: buildInputDecoration(
-                            Icons.phone,
-                            "Phone Number",
-                            "9876543210",
-                          ),
-                          validator: (v) =>
-                              v!.length != 10 ? "Enter valid 10-digit number" : null,
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Password
-                        TextFormField(
-                          controller: passwordController,
-                          obscureText: true,
-                          decoration: buildInputDecoration(
-                            Icons.lock,
-                            "Password",
-                            "Minimum 6 characters",
-                          ),
-                          validator: (v) => v!.length < 6
-                              ? "Password must be at least 6 characters"
-                              : null,
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Secret Question
-                        TextFormField(
-                          controller: secretQuestionController,
-                          decoration: buildInputDecoration(
-                            Icons.help_outline,
-                            "Secret Question",
-                            "E.g. What is your pet name?",
-                          ),
-                          validator: (v) =>
-                              v!.isEmpty ? "Enter a secret question" : null,
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Secret Answer
-                        TextFormField(
-                          controller: secretAnswerController,
-                          decoration: buildInputDecoration(
-                            Icons.question_answer,
-                            "Secret Answer",
-                            "E.g. Tommy",
-                          ),
-                          validator: (v) =>
-                              v!.isEmpty ? "Enter secret answer" : null,
-                        ),
-                        const SizedBox(height: 30),
-
-                        // Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            onPressed: registerUser,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: primaryColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: const Text(
-                              "Create Account",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text("Already have an account? "),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Text(
-                        "Login",
-                        style: TextStyle(
-                          color: primaryColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 40),
-              ],
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Image.asset('assets/shivsena.png', height: 70, fit: BoxFit.contain),
+                  const SizedBox(height: 10),
+                  const Text('Dharashiv Lok Sabha', textAlign: TextAlign.center, style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700)),
+                ]),
+              ),
             ),
-          ),
+
+            Expanded(
+              child: Transform.translate(
+                offset: const Offset(0, -20),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(28), topRight: Radius.circular(28)),
+                  ),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 18),
+
+                            // Full Name
+                            TextFormField(
+                              controller: nameCtrl,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.person),
+                                hintText: 'Full Name',
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: const BorderSide(color: Color(0xFFe67917), width: 2.0)),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+
+                            // Phone
+                            TextFormField(
+                              controller: phoneCtrl,
+                              keyboardType: TextInputType.phone,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.phone_android),
+                                hintText: 'Phone Number',
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: const BorderSide(color: Color(0xFFe67917), width: 2.0)),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+
+                            // Password
+                            TextFormField(
+                              controller: passCtrl,
+                              obscureText: true,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.lock),
+                                hintText: 'Password',
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: const BorderSide(color: Color(0xFFe67917), width: 2.0)),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+
+                            // Secret Question
+                            TextFormField(
+                              controller: secretQCtrl,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.question_mark),
+                                hintText: 'Secret Question (eg. your pet name)',
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: const BorderSide(color: Color(0xFFe67917), width: 2.0)),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+
+                            // Secret Answer
+                            TextFormField(
+                              controller: secretAnsCtrl,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.key),
+                                hintText: 'Secret Answer',
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide(color: Colors.grey.shade300)),
+                                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: const BorderSide(color: Color(0xFFe67917), width: 2.0)),
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+
+                            // REGISTER button (calls register with secret fields)
+                            SizedBox(
+                              width: double.infinity,
+                              height: 52,
+                              child: ElevatedButton(
+                                onPressed: auth.isLoading
+                                    ? null
+                                    : () async {
+                                        final res = await auth.register(
+                                          nameCtrl.text.trim(),
+                                          phoneCtrl.text.trim(),
+                                          passCtrl.text.trim(),
+                                          secretQCtrl.text.trim(),
+                                          secretAnsCtrl.text.trim(),
+                                        );
+                                        if (!mounted) return;
+                                        if (res['success'] == true) {
+                                          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Registered successfully'), backgroundColor: Colors.green));
+                                          Navigator.pop(context);
+                                        } else {
+                                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res['message'] ?? 'Registration failed')));
+                                        }
+                                      },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFFe67917),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+                                ),
+                                child: auth.isLoading ? const CircularProgressIndicator(color: Colors.white) : const Text('REGISTER'),
+                              ),
+                            ),
+
+                            const SizedBox(height: 12),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

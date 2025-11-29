@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../../data/services/auth_provider.dart';
+//import '../../../presentation/screens/register/register_screen.dart';
+import '../home/home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -8,163 +12,247 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final phoneController = TextEditingController();
-  final passwordController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-
-  Color primaryColor = const Color(0xFF3F51B5); // Indigo
-
-  void loginUser() {
-    if (_formKey.currentState!.validate()) {
-      final data = {
-        "phone": phoneController.text,
-        "password": passwordController.text,
-      };
-      print("Sending Login Data: $data");
-    }
-  }
+  final phoneCtrl = TextEditingController();
+  final passCtrl = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    final auth = Provider.of<AuthProvider>(context);
+    final screenH = MediaQuery.of(context).size.height;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F6FA),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              children: [
-                const SizedBox(height: 40),
-
-                // App Icon / Logo
-                Icon(Icons.lock_outline,
-                    size: 80, color: primaryColor.withOpacity(0.8)),
-                const SizedBox(height: 20),
-
-                const Text(
-                  "Welcome Back",
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
+      backgroundColor: Colors.orange, // fixes gap issue
+      body: SafeArea(
+        child: Column(
+          children: [
+            // ---------------- TOP ORANGE SECTION ----------------
+            SizedBox(
+              height: screenH * 0.40,
+              width: double.infinity,
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFFF28A18), Color(0xFFD36E07)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(28),
+                    bottomRight: Radius.circular(28),
                   ),
                 ),
-                const SizedBox(height: 6),
-
-                Text(
-                  "Login to continue",
-                  style:
-                      TextStyle(fontSize: 15, color: Colors.grey.shade600),
-                ),
-                const SizedBox(height: 30),
-
-                // Card Container
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black12.withOpacity(0.05),
-                        blurRadius: 12,
-                        spreadRadius: 3,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      children: [
-                        // Phone Field
-                        TextFormField(
-                          controller: phoneController,
-                          keyboardType: TextInputType.phone,
-                          decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.phone,
-                                color: primaryColor.withOpacity(0.8)),
-                            labelText: "Phone Number",
-                            filled: true,
-                            fillColor: Colors.grey.shade50,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          validator: (v) =>
-                              v!.length != 10 ? "Enter valid 10-digit phone" : null,
-                        ),
-                        const SizedBox(height: 20),
-
-                        // Password Field
-                        TextFormField(
-                          controller: passwordController,
-                          obscureText: true,
-                          decoration: InputDecoration(
-                            prefixIcon: Icon(Icons.lock,
-                                color: primaryColor.withOpacity(0.8)),
-                            labelText: "Password",
-                            filled: true,
-                            fillColor: Colors.grey.shade50,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          validator: (v) =>
-                              v!.isEmpty ? "Password required" : null,
-                        ),
-                        const SizedBox(height: 25),
-
-                        // Login Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: primaryColor,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            onPressed: loginUser,
-                            child: const Text(
-                              "Login",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                // Register Link
-                Row(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text("Don't have an account? "),
-                    GestureDetector(
-                      onTap: () {},
-                      child: Text(
-                        "Register",
-                        style: TextStyle(
-                          color: primaryColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                    Image.asset('assets/shivsena.png',
+                        height: 70, fit: BoxFit.contain),
+                    const SizedBox(height: 10),
+                    const Text(
+                      'Dharashiv Lok Sabha',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
-
-                const SizedBox(height: 40),
-              ],
+              ),
             ),
-          ),
+
+            // ---------------- WHITE CARD SECTION ----------------
+            Expanded(
+              child: Transform.translate(
+                offset: const Offset(0, -20),
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(28),
+                      topRight: Radius.circular(28),
+                    ),
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: 360, // compact center UI
+                      ),
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            const SizedBox(height: 18),
+
+                            // ---------------- PHONE FIELD ----------------
+                            TextFormField(
+                              controller: phoneCtrl,
+                              keyboardType: TextInputType.phone,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.phone_android),
+                                hintText: 'Phone Number',
+                                hintStyle:
+                                    const TextStyle(color: Colors.black54),
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 18, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(28),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(28),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xFFe67917), width: 2.0),
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 16),
+
+                            // ---------------- PASSWORD FIELD ----------------
+                            TextFormField(
+                              controller: passCtrl,
+                              obscureText: true,
+                              style: const TextStyle(color: Colors.black),
+                              decoration: InputDecoration(
+                                prefixIcon: const Icon(Icons.lock),
+                                hintText: 'Password',
+                                hintStyle:
+                                    const TextStyle(color: Colors.black54),
+                                filled: true,
+                                fillColor: const Color(0xFFF7F7F7),
+                                contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 18, horizontal: 16),
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(28),
+                                  borderSide:
+                                      BorderSide(color: Colors.grey.shade300),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(28),
+                                  borderSide: const BorderSide(
+                                      color: Color(0xFFe67917), width: 2.0),
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 22),
+
+                            // ---------------- LOGIN BUTTON ----------------
+                            SizedBox(
+                              width: double.infinity,
+                              height: 52,
+                              child: ElevatedButton(
+                                onPressed: auth.isLoading
+                                    ? null
+                                    : () async {
+                                        final res = await auth.login(
+                                            phoneCtrl.text.trim(),
+                                            passCtrl.text.trim());
+                                        if (!mounted) return;
+
+                                        if (res['success'] == true) {
+                                          Navigator.pushReplacementNamed(
+                                              context, '/home');
+                                        } else {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(SnackBar(
+                                                  content: Text(
+                                                      res['message'] ??
+                                                          'Login failed')));
+                                        }
+                                      },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: const Color(0xFFe67917),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(28),
+                                  ),
+                                ),
+                                child: auth.isLoading
+                                    ? const CircularProgressIndicator(
+                                        color: Colors.white,
+                                      )
+                                    : const Text(
+                                        'LOGIN',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w700),
+                                      ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 12),
+
+                            // ---------------- REGISTER BUTTON ----------------
+                            SizedBox(
+                              width: double.infinity,
+                              height: 52,
+                              child: OutlinedButton(
+                                onPressed: () =>
+                                    Navigator.pushNamed(context, '/register'),
+                                style: OutlinedButton.styleFrom(
+                                  side: const BorderSide(
+                                      color: Color(0xFFe67917), width: 2),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(28),
+                                  ),
+                                ),
+                                child: const Text(
+                                  'REGISTER',
+                                  style: TextStyle(color: Color(0xFFe67917)),
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 18),
+
+                            // ---------------- FORGOT + ADMIN ----------------
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                GestureDetector(
+                                  onTap: () =>
+                                      Navigator.pushNamed(context, '/forgot'),
+                                  child: const Text(
+                                    'Forgot Password?',
+                                    style: TextStyle(
+                                      color: Color(0xFFe67917),
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                            content:
+                                                Text('Admin login clicked')));
+                                  },
+                                  child: const Row(
+                                    children: [
+                                      Icon(Icons.key, size: 18),
+                                      SizedBox(width: 5),
+                                      Text("Admin Login"),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

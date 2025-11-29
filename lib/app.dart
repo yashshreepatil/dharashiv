@@ -1,3 +1,4 @@
+import 'package:dharashiv_social_services/presentation/screens/register/register_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:dharashiv_social_services/l10n/app_localizations.dart';
@@ -22,7 +23,7 @@ class DharashivApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const HomeScreen(),
+      home: const RegisterPage(),
     );
   }
 }
