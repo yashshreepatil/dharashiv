@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:dharashiv_social_services/l10n/app_localizations.dart';
 
-import 'presentation/screens/home/home_screen.dart';
 
 class DharashivApp extends StatelessWidget {
   const DharashivApp({super.key});

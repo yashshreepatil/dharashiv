@@ -17,7 +17,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      drawer: const MenuDrawer(),
+      drawer: MenuDrawer(onThemeToggle: () {  },), //SP changed here added the onthemetoggle method removed the const
 
       // -----------------------------
       // BODY WITH BACKGROUND IMAGE
@@ -27,7 +27,7 @@ class _HomePageState extends State<HomePage> {
           // Background Image
           Positioned.fill(
             child: Image.asset(
-              "assets/images/bg.jpg",   // <-- Change to your real image
+              "assets/home_bg.png",   // <-- Change to your real image
               fit: BoxFit.cover,
             ),
           ),
@@ -56,10 +56,10 @@ class _HomePageState extends State<HomePage> {
                     child: Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: Colors.orange,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(30),
                       ),
-                      child: const Icon(Icons.menu, color: Colors.white),
+                      child: const Icon(Icons.menu, color: Colors.orange),
                     ),
                   ),
                 ),
@@ -91,7 +91,7 @@ class _HomePageState extends State<HomePage> {
                 // -----------------------------
                 // BUTTONS
                 // -----------------------------
-                Center(child: mainButton("RISE COMPLAINT", () {
+                Center(child: mainButton("RAISE COMPLAINT", () {
                   Navigator.pushNamed(context, "/complaints");
                 })),
 
@@ -113,8 +113,8 @@ class _HomePageState extends State<HomePage> {
       // -----------------------------
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
-        selectedItemColor: Colors.orange,
-        unselectedItemColor: Colors.grey,
+        selectedItemColor: const Color.fromARGB(255, 255, 129, 3),
+        unselectedItemColor: const Color.fromARGB(255, 238, 175, 127),//sp changed
 
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
@@ -146,7 +146,8 @@ class _HomePageState extends State<HomePage> {
   Widget mainButton(String label, VoidCallback onTap) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.orange,
+        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        foregroundColor: Colors.orange,
         padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),
@@ -154,7 +155,7 @@ class _HomePageState extends State<HomePage> {
       ),
       onPressed: onTap,
       child: Text(label,
-          style: const TextStyle(color: Colors.white, fontSize: 16)),
+          style: const TextStyle(color: Colors.orange, fontSize: 16)),
     );
   }
 }
