@@ -5,7 +5,7 @@ class TalukaService {
   final Dio _dio = Dio();
 
   // 🔹 Replace with your API URL
-  final String _baseUrl = "https://your-api-url.com/api/talukas";
+  final String _baseUrl = "https://localhost:4000/api/talukas";
 
   Future<List<TalukaModel>> fetchTalukas() async {
     try {

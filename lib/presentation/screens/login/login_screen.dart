@@ -229,10 +229,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 GestureDetector(
                                   onTap: () {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                            content:
-                                                Text('Admin login clicked')));
+                                    ScaffoldMessenger.of(context);
                                   },
                                   child: const Row(
                                     children: [

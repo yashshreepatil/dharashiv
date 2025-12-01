@@ -1,31 +1,52 @@
 import 'package:flutter/material.dart';
-import '../data/services/taluka_service.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
 import '../data/models/taluka_model.dart';
 
-class TalukaProvider with ChangeNotifier {
-  final TalukaService _talukaService = TalukaService();
-
+class TalukaProvider extends ChangeNotifier {
   List<TalukaModel> _talukas = [];
-  List<TalukaModel> get talukas => _talukas;
-
   bool _isLoading = false;
+
+  List<TalukaModel> get talukas => _talukas;
   bool get isLoading => _isLoading;
 
-  String? _errorMessage;
-  String? get errorMessage => _errorMessage;
+  final String apiUrl = "http://localhost:4000/api/talukas/get-all";
 
-  Future<void> loadTalukas() async {
+  // -------------------------
+  // FETCH TALUKA LIST
+  // -------------------------
+  Future<void> fetchTalukas() async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      _talukas = await _talukaService.fetchTalukas();
-      _errorMessage = null;
+      final response = await http.get(Uri.parse(apiUrl));
+
+      if (response.statusCode == 200) {
+        final jsonData = jsonDecode(response.body);
+        final List list = jsonData["data"];
+
+        _talukas = list.map((e) => TalukaModel.fromJson(e)).toList();
+      } else {
+        throw Exception("Failed to load talukas");
+      }
     } catch (e) {
-      _errorMessage = e.toString();
+      print("Error fetching talukas: $e");
     }
 
     _isLoading = false;
     notifyListeners();
+  }
+
+  // ------------------------------------
+  // GET TALUKA BY ID  (if needed later)
+  // ------------------------------------
+  TalukaModel? getTalukaById(String id) {
+    try {
+      return _talukas.firstWhere((t) => t.talukaId == id);
+    } catch (e) {
+      return null;
+    }
   }
 }

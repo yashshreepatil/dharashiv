@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import '../home/menu_drawer.dart';
+import 'package:provider/provider.dart';
+import '../../../core/utils/language_notifier.dart';
+import '../../screens/talukas/taluka_list_screen.dart';
+import 'menu_drawer.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -11,42 +14,34 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  int _selectedIndex = 0;
-
   @override
   Widget build(BuildContext context) {
+    final language = Provider.of<LanguageNotifier>(context).languageCode;
+
     return Scaffold(
       key: _scaffoldKey,
       drawer: const MenuDrawer(),
 
-      // -----------------------------
-      // BODY WITH BACKGROUND IMAGE
-      // -----------------------------
       body: Stack(
         children: [
-          // Background Image
           Positioned.fill(
             child: Image.asset(
-              "assets/images/bg.jpg",   // <-- Change to your real image
+              "assets/bg.jpg",
               fit: BoxFit.cover,
             ),
           ),
 
-          // Overlay content
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.2), // Slight overlay
+              color: Colors.black.withOpacity(0.25),
             ),
           ),
 
-          // Menu Button + Center Content
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // -----------------------------
-                // HAMBURGER MENU BUTTON
-                // -----------------------------
+                // Drawer Button
                 Padding(
                   padding: const EdgeInsets.only(left: 20, top: 10),
                   child: InkWell(
@@ -66,9 +61,6 @@ class _HomePageState extends State<HomePage> {
 
                 const Spacer(),
 
-                // -----------------------------
-                // TITLE TEXT
-                // -----------------------------
                 Center(
                   child: Text(
                     "Dharashiv Lok Sabha",
@@ -77,29 +69,45 @@ class _HomePageState extends State<HomePage> {
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       shadows: [
-                        Shadow(
-                          color: Colors.black,
-                          blurRadius: 8,
-                        )
+                        Shadow(color: Colors.black, blurRadius: 8),
                       ],
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 30),
 
-                // -----------------------------
-                // BUTTONS
-                // -----------------------------
-                Center(child: mainButton("RISE COMPLAINT", () {
-                  Navigator.pushNamed(context, "/complaints");
-                })),
+                // ============================
+                // RAISE COMPLAINT BUTTON
+                // ============================
+                Center(
+                  child: mainButton(
+                    "RAISE COMPLAINT",
+                    () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              TalukaListScreen(selectedLanguage: language),
+                        ),
+                      );
+                    },
+                  ),
+                ),
 
                 const SizedBox(height: 15),
 
-                Center(child: mainButton("BOOK APPOINTMENT", () {
-                  Navigator.pushNamed(context, "/appointments");
-                })),
+                // ============================
+                // BOOK APPOINTMENT BUTTON
+                // ============================
+                Center(
+                  child: mainButton(
+                    "BOOK APPOINTMENT",
+                    () {
+                      // You can link appointment page later
+                    },
+                  ),
+                ),
 
                 const SizedBox(height: 40),
               ],
@@ -107,54 +115,30 @@ class _HomePageState extends State<HomePage> {
           ),
         ],
       ),
-
-      // -----------------------------
-      // BOTTOM NAVIGATION BAR
-      // -----------------------------
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        selectedItemColor: Colors.orange,
-        unselectedItemColor: Colors.grey,
-
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.campaign), label: "Complaints"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.calendar_month), label: "Appointments"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-        ],
-
-        onTap: (index) {
-          setState(() => _selectedIndex = index);
-
-          if (index == 1) {
-            Navigator.pushNamed(context, "/complaints");
-          } else if (index == 2) {
-            Navigator.pushNamed(context, "/appointments");
-          } else if (index == 3) {
-            Navigator.pushNamed(context, "/profile");
-          }
-        },
-      ),
     );
   }
 
-  // -----------------------------
-  // REUSABLE ORANGE BUTTON
-  // -----------------------------
-  Widget mainButton(String label, VoidCallback onTap) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.orange,
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
-        shape: RoundedRectangleBorder(
+  // BUTTON WIDGET
+  Widget mainButton(String title, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        width: 250,
+        padding: const EdgeInsets.symmetric(vertical: 15),
+        decoration: BoxDecoration(
+          color: Colors.orange,
           borderRadius: BorderRadius.circular(30),
         ),
+        alignment: Alignment.center,
+        child: Text(
+          title,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
-      onPressed: onTap,
-      child: Text(label,
-          style: const TextStyle(color: Colors.white, fontSize: 16)),
     );
   }
 }

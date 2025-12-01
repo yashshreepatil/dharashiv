@@ -1,23 +1,19 @@
 class TalukaModel {
-  final String id;
-  final String name;
+  final String talukaId;
+  final String nameEn;
+  final String nameMr;
 
   TalukaModel({
-    required this.id,
-    required this.name,
+    required this.talukaId,
+    required this.nameEn,
+    required this.nameMr,
   });
 
   factory TalukaModel.fromJson(Map<String, dynamic> json) {
     return TalukaModel(
-      id: json['_id'] ?? json['id'] ?? '',
-      name: json['name'] ?? '',
+      talukaId: json["talukaId"],
+      nameEn: json["name"]["en"],
+      nameMr: json["name"]["mr"],
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      "_id": id,
-      "name": name,
-    };
   }
 }

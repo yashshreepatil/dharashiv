@@ -15,6 +15,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final passCtrl = TextEditingController();
   final secretQCtrl = TextEditingController();
   final secretAnsCtrl = TextEditingController();
+  String? selectedQuestion;
 
   @override
   Widget build(BuildContext context) {
@@ -111,20 +112,46 @@ class _RegisterPageState extends State<RegisterPage> {
                             const SizedBox(height: 12),
 
                             // Secret Question
-                            TextFormField(
-                              controller: secretQCtrl,
-                              style: const TextStyle(color: Colors.black),
+                            // Secret Question (Dropdown)
+
+
+                            DropdownButtonFormField<String>(
+                              value: selectedQuestion,
                               decoration: InputDecoration(
-                                prefixIcon: const Icon(Icons.question_mark),
-                                hintText: 'Secret Question (eg. your pet name)',
+                                labelText: "Select Secret Question",
                                 filled: true,
-                                fillColor: const Color(0xFFF7F7F7),
-                                contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-                                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: BorderSide(color: Colors.grey.shade300)),
-                                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(28), borderSide: const BorderSide(color: Color(0xFFe67917), width: 2.0)),
+                                fillColor: Colors.grey.shade100,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(28),
+                                  borderSide: BorderSide.none,
+                                ),
                               ),
+                              items: const [
+                                DropdownMenuItem(
+                                    value: "What is your pet name?",
+                                    child: Text("What is your pet name?")
+                                ),
+                                DropdownMenuItem(
+                                    value: "What is your birth place?",
+                                    child: Text("What is your birth place?")
+                                ),
+                                DropdownMenuItem(
+                                    value: "What is your favorite food?",
+                                    child: Text("What is your favorite food?")
+                                ),
+                                DropdownMenuItem(
+                                    value: "What is your school name?",
+                                    child: Text("What is your school name?")
+                                ),
+                              ],
+                              onChanged: (value) {
+                                setState(() {
+                                  selectedQuestion = value;
+                                  secretQCtrl.text = value!; // Store the selected question
+                                });
+                              },
                             ),
-                            const SizedBox(height: 12),
+
 
                             // Secret Answer
                             TextFormField(

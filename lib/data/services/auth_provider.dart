@@ -8,17 +8,15 @@ class AuthProvider with ChangeNotifier {
   String? token;
   Map<String, dynamic>? user;
 
-  final String baseUrl = "http://localhost:4000/api/appUsers"; // CHANGE THIS
+  final String baseUrl = "http://localhost:4000"; // CHANGE THIS
 
   // ------------------------- LOGIN -------------------------
   Future<Map<String, dynamic>> login(String phone, String password) async {
     isLoading = true;
     notifyListeners();
 
-    final url = Uri.parse("$baseUrl/login");
-
     final response = await http.post(
-      url,
+      Uri.parse("$baseUrl/api/appUsers/login"),
       headers: {"Content-Type": "application/json"},
       body: jsonEncode({"phone": phone, "password": password}),
     );
@@ -30,9 +28,11 @@ class AuthProvider with ChangeNotifier {
       final data = jsonDecode(response.body);
       token = data["token"];
       user = data["user"];
-      notifyListeners();
 
-      return {"success": true, "message": "Login successful"};
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString("userData", jsonEncode(user));
+
+      return {"success": true};
     } else {
       return {"success": false, "message": "Invalid credentials"};
     }
@@ -44,7 +44,7 @@ class AuthProvider with ChangeNotifier {
     isLoading = true;
     notifyListeners();
 
-    final url = Uri.parse("$baseUrl/register");
+    final url = Uri.parse("$baseUrl/api/appUsers/register");
 
     final response = await http.post(
       url,
@@ -70,7 +70,7 @@ class AuthProvider with ChangeNotifier {
 
   // ------------------- GET QUESTION -------------------
   Future<String?> getQuestion(String phone) async {
-    final url = Uri.parse("$baseUrl/forgot/question");
+    final url = Uri.parse("$baseUrl/api/appUsers/forgot/question");
 
     final response = await http.post(
       url,
@@ -80,7 +80,7 @@ class AuthProvider with ChangeNotifier {
 
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      return data["secretQuestion"];
+      return data["question"];
     } else {
       return null;
     }
@@ -89,7 +89,7 @@ class AuthProvider with ChangeNotifier {
 // ------------------- RESET PASSWORD -------------------
   Future<bool> resetPassword(
       String phone, String answer, String newPass) async {
-    final url = Uri.parse("$baseUrl/forgot/reset");
+    final url = Uri.parse("$baseUrl/api/appUsers/forgot/reset");
 
     final response = await http.post(
       url,
@@ -97,7 +97,7 @@ class AuthProvider with ChangeNotifier {
       body: jsonEncode({
         "phone": phone,
         "answer": answer,
-        "new_password": newPass,
+        "newPassword": newPass,
       }),
     );
 
@@ -106,10 +106,10 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove("userData");
 
-    user = null;
+    await prefs.remove("userData");
     token = null;
+    user = null;
 
     notifyListeners();
   }

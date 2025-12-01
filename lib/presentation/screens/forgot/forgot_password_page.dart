@@ -10,9 +10,9 @@ class ForgotPasswordPage extends StatefulWidget {
 }
 
 class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
-  final phoneCtrl = TextEditingController();
-  final answerCtrl = TextEditingController();
-  final newPassCtrl = TextEditingController();
+  final phone = TextEditingController();
+  final answer = TextEditingController();
+  final newPassword = TextEditingController();
 
   String? question;
   bool showReset = false;
@@ -92,7 +92,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
                           // ----------------- PHONE -----------------
                           TextFormField(
-                            controller: phoneCtrl,
+                            controller: phone,
                             keyboardType: TextInputType.phone,
                             decoration: inputStyle(
                                 "Phone Number or Email", Icons.phone),
@@ -107,7 +107,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                 setState(() => loading = true);
 
                                 final q = await auth
-                                    .getQuestion(phoneCtrl.text.trim());
+                                    .getQuestion(phone.text.trim());
 
                                 setState(() {
                                   loading = false;
@@ -160,7 +160,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           // ------------------ SECRET ANSWER ------------------
                           if (showReset)
                             TextFormField(
-                              controller: answerCtrl,
+                              controller: answer,
                               decoration:
                                   inputStyle("Your Answer", Icons.help),
                             ),
@@ -170,7 +170,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           // ------------------ NEW PASSWORD ------------------
                           if (showReset)
                             TextFormField(
-                              controller: newPassCtrl,
+                              controller: newPassword,
                               obscureText: true,
                               decoration:
                                   inputStyle("New Password", Icons.lock),
@@ -188,9 +188,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
                                   final success =
                                       await auth.resetPassword(
-                                    phoneCtrl.text.trim(),
-                                    answerCtrl.text.trim(),
-                                    newPassCtrl.text.trim(),
+                                    phone.text.trim(),
+                                    answer.text.trim(),
+                                    newPassword.text.trim(),
                                   );
 
                                   setState(() => loading = false);
@@ -228,7 +228,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   // ------------------ INPUT FIELD STYLE ------------------
   InputDecoration inputStyle(String hint, IconData icon) {
     return InputDecoration(
-      prefixIcon: Icon(icon, color: Colors.deepOrange),
+      prefixIcon: Icon(icon, color: const Color.fromARGB(255, 9, 9, 9)),
       hintText: hint,
       filled: true,
       fillColor: const Color(0xFFF7F7F7),

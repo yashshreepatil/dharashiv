@@ -33,3 +33,5 @@ flutter:
 
   assets:
     - assets/shivsena.png
+    - assets/bg.jpg
+    - assets/default-user.jpg

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+/*import 'package:flutter/material.dart';
 import '../../../data/models/taluka_model.dart';
 
 class TalukaDetailScreen extends StatelessWidget {
-  final TalukaModel taluka;
+  final Taluka taluka;
 
   const TalukaDetailScreen({super.key, required this.taluka});
 
@@ -36,3 +36,4 @@ class TalukaDetailScreen extends StatelessWidget {
     );
   }
 }
+*/
